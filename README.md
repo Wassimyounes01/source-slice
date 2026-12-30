@@ -20,6 +20,18 @@ A maintenance log says `P-17` needs a replacement. Farther down, a technician ca
 
 The tool matches text. A correction that omits the ID may need an explicit line selection or a wider read.
 
+## Check that two reviewers read the same edition of a handbook
+
+One reviewer copies a paragraph into chat. Another later adds a nearby exception from an edited file. Both excerpts may look valid while coming from different editions.
+
+**Worked example** — Select the rule on line 12 and save the returned source fingerprint. Before requesting line 13, edit an unrelated heading on line 2 in a test copy. Read the same file again with the old fingerprint supplied through `--expect`. The follow-up should return `source-changed` even though the selected paragraph stayed the same.
+
+**What you gain** — You know when to collect both passages again from one edition. Compare the new line numbers and inspect the omitted ranges before giving advice.
+
+**When to keep it simple** — Read the full handbook directly if it is short. Matching fingerprints cannot establish which edition is authoritative.
+
+[Compare related tools](../../../genesis-suite/blob/codex/initial-release/TOOLS.md) · [Test against your current workflow](../../../genesis-suite/blob/codex/initial-release/WORKFLOWS.md)
+
 ## Find the right delivery desk
 
 An early note sends order R-24 to desk A3. A later correction changes it to **B7**. Another order, R-240, still uses A3. Try the [fictional dispatch notes](examples/dispatch.txt) with Node.js 22 or newer from the project folder.
