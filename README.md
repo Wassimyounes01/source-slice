@@ -8,6 +8,18 @@
 
 **Offline** · **No packages** · **One file per read** · **Strict byte limit**
 
+## What if the correction is 500 lines later?
+
+A maintenance log says `P-17` needs a replacement. Farther down, a technician cancels that order. A `--query` search for `P-17` with enough room keeps both entries, while a note about `P-170` stays separate. The reviewer can see the change before ordering parts.
+
+- **Support history** — Collect every mention of a ticket ID and point a teammate to the original line numbers.
+- **AI context** — Give a model selected lines under a byte limit. Read the omission map to see which stretches of the file the model never received.
+
+> [!TIP]
+> Run [the delivery example](#find-the-right-delivery-desk) with zero surrounding lines, then increase the context and compare the excerpts.
+
+The tool matches text. A correction that omits the ID may need an explicit line selection or a wider read.
+
 ## Find the right delivery desk
 
 An early note sends order R-24 to desk A3. A later correction changes it to **B7**. Another order, R-240, still uses A3. Try the [fictional dispatch notes](examples/dispatch.txt) with Node.js 22 or newer from the project folder.
